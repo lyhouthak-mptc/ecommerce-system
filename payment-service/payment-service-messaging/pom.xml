@@ -17,8 +17,8 @@
             <artifactId>payment-application-service</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
+            <groupId>co.istad.haklyhout</groupId>
+            <artifactId>common-rocketmq</artifactId>
         </dependency>
     </dependencies>
 

@@ -42,6 +42,10 @@
             <artifactId>payment-service-messaging</artifactId>
         </dependency>
         <dependency>
+            <groupId>co.istad.haklyhout</groupId>
+            <artifactId>payment-service-restapi</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
