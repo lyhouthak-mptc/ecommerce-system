@@ -1,9 +1,8 @@
 package co.istad.lyhout.ecommerce.order.persistence.adapter;
 
 import co.istad.lyhout.ecommerce.order.domain.entity.Customer;
-import co.istad.lyhout.ecommerce.order.domain.port.ouput.CustomerRepository;
+import co.istad.lyhout.ecommerce.order.domain.port.ouput.repository.CustomerRepository;
 import co.istad.lyhout.ecommerce.order.persistence.mapper.CustomerPersistenceMapper;
-import co.istad.lyhout.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
 import co.istad.lyhout.ecommerce.order.persistence.repository.CustomerJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

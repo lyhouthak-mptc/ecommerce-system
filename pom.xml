@@ -23,6 +23,8 @@
         <module>payment-service</module>
         <module>gateway-service</module>
         <module>user-service</module>
+        <module>notification-service</module>
+        <module>common/common-rocketmq</module>
     </modules>
 
     <properties>
@@ -58,6 +60,12 @@
                 <groupId>co.istad.haklyhout</groupId>
                 <artifactId>common-persistence</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>co.istad.haklyhout</groupId>
+                <artifactId>common-rocketmq</artifactId>
+                <version>0.0.1-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -101,6 +109,12 @@
                 <groupId>co.istad.haklyhout</groupId>
                 <artifactId>customer-application-service</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>co.istad.haklyhout</groupId>
+                <artifactId>notification-service</artifactId>
+                <version>0.0.1-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -184,6 +198,12 @@
             <dependency>
                 <groupId>co.istad.haklyhout</groupId>
                 <artifactId>payment-service-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>co.istad.haklyhout</groupId>
+                <artifactId>payment-service-restapi</artifactId>
                 <version>${project.version}</version>
             </dependency>
 

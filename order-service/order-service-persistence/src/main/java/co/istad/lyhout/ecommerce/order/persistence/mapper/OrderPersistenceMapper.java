@@ -10,8 +10,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring")
 public interface OrderPersistenceMapper {
@@ -58,7 +60,13 @@ public interface OrderPersistenceMapper {
 
     @Named("mapFailureMessagesToList")
     default List<String> mapFailureMessagesToList(String failureMessages) {
-        return failureMessages == null ? List.of("") : Arrays.stream(failureMessages.split(",")).toList();
+        // Must be mutable: Order.cancel()/initCancel() append to this list
+        if (failureMessages == null || failureMessages.isBlank()) {
+            return new ArrayList<>();
+        }
+        return Arrays.stream(failureMessages.split(","))
+                .filter(message -> !message.isBlank())
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 
 }

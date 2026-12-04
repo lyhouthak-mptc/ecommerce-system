@@ -1,4 +1,4 @@
-package co.istad.lyhout.ecommerce.order.domain.port.ouput;
+package co.istad.lyhout.ecommerce.order.domain.port.ouput.repository;
 
 import co.istad.lyhout.ecommerce.order.domain.entity.Customer;
 

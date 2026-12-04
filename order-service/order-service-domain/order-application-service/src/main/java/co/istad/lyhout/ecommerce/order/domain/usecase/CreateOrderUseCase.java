@@ -6,24 +6,21 @@ import co.istad.haklyhout.ecommerce.domain.valueobject.ProductId;
 import co.istad.lyhout.ecommerce.order.domain.dto.CreateOrderCommand;
 import co.istad.lyhout.ecommerce.order.domain.dto.CreateOrderResult;
 import co.istad.lyhout.ecommerce.order.domain.entity.Business;
-import co.istad.lyhout.ecommerce.order.domain.entity.Customer;
 import co.istad.lyhout.ecommerce.order.domain.entity.Order;
 import co.istad.lyhout.ecommerce.order.domain.entity.Product;
 import co.istad.lyhout.ecommerce.order.domain.event.OrderCreatedEvent;
 import co.istad.lyhout.ecommerce.order.domain.exception.OrderDomainException;
 import co.istad.lyhout.ecommerce.order.domain.mapper.OrderDomainMapper;
-import co.istad.lyhout.ecommerce.order.domain.port.ouput.BusinessRepository;
-import co.istad.lyhout.ecommerce.order.domain.port.ouput.CustomerRepository;
-import co.istad.lyhout.ecommerce.order.domain.port.ouput.OrderRepository;
+import co.istad.lyhout.ecommerce.order.domain.port.ouput.publisher.OrderCreatedMessagePublisher;
+import co.istad.lyhout.ecommerce.order.domain.port.ouput.repository.BusinessRepository;
+import co.istad.lyhout.ecommerce.order.domain.port.ouput.repository.CustomerRepository;
+import co.istad.lyhout.ecommerce.order.domain.port.ouput.repository.OrderRepository;
 import co.istad.lyhout.ecommerce.order.domain.service.OrderDomainService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 
 @Component
 @Slf4j // logging
@@ -36,6 +33,8 @@ public class CreateOrderUseCase {
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final BusinessRepository businessRepository;
+
+    private final OrderCreatedMessagePublisher orderCreatedMessagePublisher;
 
     //@Transactional
     public CreateOrderResult execute(CreateOrderCommand createOrderCommand) {
@@ -74,6 +73,9 @@ public class CreateOrderUseCase {
         if (savedOrder == null) {
             throw  new OrderDomainException("Could not save order into database");
         }
+
+        // Publish order created event
+        orderCreatedMessagePublisher.publish(orderCreatedEvent);
 
         return new CreateOrderResult(savedOrder.getId().value());
     }
