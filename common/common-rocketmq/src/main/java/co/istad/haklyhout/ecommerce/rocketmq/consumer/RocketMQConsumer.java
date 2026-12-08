@@ -10,7 +10,6 @@ import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.util.ClassUtils;
 import tools.jackson.databind.json.JsonMapper;
 
-
 @Slf4j
 public abstract class RocketMQConsumer<T> implements RocketMQListener<MessageExt> {
 

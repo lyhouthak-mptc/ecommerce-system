@@ -31,6 +31,9 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
         updateCreditHistory(payment, creditHistories, TransactionType.DEBIT);
         validateCreditHistory(creditEntry, creditHistories, failureMessages);
 
+        IO.println("Failure messages is empty: " + failureMessages.isEmpty());
+        IO.println("Failure messages is empty: " + failureMessages);
+
         if (failureMessages.isEmpty()) {
             payment.updateStatus(PaymentStatus.COMPLETED);
             return new PaymentCompletedEvent(payment, ZonedDateTime.now(ZoneId.of("UTC")));
@@ -86,6 +89,9 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
                                        List<String> failureMessages) {
             Money totalCreditHistory = getTotalHistoryAmount(creditHistories, TransactionType.CREDIT);
             Money totalDebitHistory = getTotalHistoryAmount(creditHistories, TransactionType.DEBIT);
+
+            IO.println("totalCreditHist: " + totalCreditHistory.getAmount());
+            IO.println("totalDebitHist: " + totalDebitHistory.getAmount());
 
             if (totalDebitHistory.isGreaterThan(totalCreditHistory)) {
                 failureMessages.add("Customer with id=" + creditEntry.getCustomerId().value() +

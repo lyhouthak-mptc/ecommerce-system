@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 public record PaymentRequestModel(
         String orderId,
         String customerId,
-        BigDecimal price
+        BigDecimal price,
+        PaymentOrderStatus paymentOrderStatus
 ) {
 }

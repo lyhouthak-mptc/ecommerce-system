@@ -2,7 +2,6 @@ package co.istad.lyhout.ecommerce.order.persistence.adapter;
 
 import co.istad.haklyhout.ecommerce.domain.valueobject.OrderId;
 import co.istad.lyhout.ecommerce.order.domain.entity.Order;
-import co.istad.lyhout.ecommerce.order.domain.exception.OrderDomainException;
 import co.istad.lyhout.ecommerce.order.domain.port.ouput.repository.OrderRepository;
 import co.istad.lyhout.ecommerce.order.persistence.entity.OrderEntity;
 import co.istad.lyhout.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
@@ -35,19 +34,8 @@ public class OrderRepositoryAdapter implements OrderRepository {
     }
 
     @Override
-    public Optional<Order> findOrderById(OrderId orderId) {
+    public Optional<Order> findById(OrderId orderId) {
         return orderJpaRepository.findById(orderId.value())
                 .map(orderPersistenceMapper::orderEntityToOrder);
     }
-
-    @Override
-    public void updateOrderStatus(Order order) {
-        // Update only the changed columns, so address/items are not re-created
-        OrderEntity orderEntity = orderJpaRepository.findById(order.getId().value())
-                .orElseThrow(() -> new OrderDomainException("Could not find order with ID: " + order.getId().value()));
-        orderEntity.setOrderStatus(order.getOrderStatus());
-        orderEntity.setFailureMessages(orderPersistenceMapper.mapFailureMessages(order.getFailureMessages()));
-        orderJpaRepository.save(orderEntity);
-    }
-
 }

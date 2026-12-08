@@ -19,6 +19,8 @@ public class OrderAddressEntity {
     private String postalCode;
     private String city;
 
-    @OneToOne(mappedBy = "orderAddress")
+    // Owning side: order_addresses.order_id -> orders.id
+    @OneToOne
+    @JoinColumn(name = "order_id", unique = true)
     private OrderEntity order;
 }

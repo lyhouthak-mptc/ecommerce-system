@@ -13,7 +13,9 @@ import co.istad.lyhout.ecommerce.customer.restapi.dto.CustomerUpdateResponse;
 import co.istad.lyhout.ecommerce.customer.restapi.mapper.CustomerWebMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -42,6 +44,7 @@ public class CustomerCommandController {
                                                  @Valid @RequestBody CustomerUpdateRequest customerUpdateRequest){
         UpdateCustomerCommand updateCustomerCommand = customerWebMapper.customerUpdateRequestToUpdateCustomerCommand(customerId, customerUpdateRequest);
         UpdateCustomerResult updateCustomerResult = updateCustomerUseCase.execute(updateCustomerCommand);
+        ResponseEntity.ok().cacheControl(CacheControl.noCache());
         return customerWebMapper.updateCustomerResultToCustomerUpdateResponse(updateCustomerResult);
     }
 

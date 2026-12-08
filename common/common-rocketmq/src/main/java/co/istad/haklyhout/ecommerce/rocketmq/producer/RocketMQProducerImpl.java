@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class RocketMQProducerImpl implements RocketMQProducer{
+public class RocketMQProducerImpl implements RocketMQProducer {
 
     private final RocketMQTemplate rocketMQTemplate;
 

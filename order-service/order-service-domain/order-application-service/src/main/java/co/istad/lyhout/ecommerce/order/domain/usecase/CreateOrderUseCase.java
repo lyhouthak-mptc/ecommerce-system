@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Slf4j // logging
+@Slf4j
 @RequiredArgsConstructor
 public class CreateOrderUseCase {
 
@@ -63,8 +63,10 @@ public class CreateOrderUseCase {
         log.info("Found business: {}", business);
 
         // Invoke order domain logic
+        log.info("Invoke order domain logic: {}", createOrderCommand);
         Order order = orderDomainMapper.createOrderCommandToOrder(createOrderCommand);
         log.info("Order price: {}", order.getPrice().getAmount());
+        log.info("Order street address: {}", order.getDeliveryAddress().street());
         OrderCreatedEvent orderCreatedEvent = orderDomainService.validateAndInitiateOrder(order, business);
         log.info("Order created event: {}", orderCreatedEvent.getOrder().getId());
 

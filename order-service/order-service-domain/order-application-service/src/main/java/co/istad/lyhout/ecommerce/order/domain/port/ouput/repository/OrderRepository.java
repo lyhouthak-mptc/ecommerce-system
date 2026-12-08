@@ -9,9 +9,5 @@ public interface OrderRepository {
 
     Order saveOrder(Order order);
 
-    Optional<Order> findOrderById(OrderId orderId);
-
-    // Persist only status + failure messages of an existing order
-    void updateOrderStatus(Order order);
-
+    Optional<Order> findById(OrderId orderId);
 }

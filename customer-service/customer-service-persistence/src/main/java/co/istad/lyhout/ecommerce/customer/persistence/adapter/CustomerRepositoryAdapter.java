@@ -27,13 +27,6 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     private final CustomerPersistenceMapper customerPersistenceMapper;
 
 
-    @CacheEvict(cacheNames = "customer", key = "#customerId.value")
-    @Override
-    public void deleteById(CustomerId customerId) {
-        customerJpaRepository.deleteById(customerId.value());
-    }
-
-
     @Cacheable(key = "'allCustomers'", value = "customer")
     @Override
     public PageResponse<CustomerResult> findAll(int page, int size) {
@@ -64,6 +57,12 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     public Optional<CustomerResult> findByIdWithCache(CustomerId customerId) {
         return customerJpaRepository.findById(customerId.value())
                 .map(customerPersistenceMapper::customerEntityToCustomerResult);
+    }
+
+    @CacheEvict(cacheNames = "customer", key = "#customerId.value")
+    @Override
+    public void deleteById(CustomerId customerId) {
+        customerJpaRepository.deleteById(customerId.value());
     }
 
     @Override
